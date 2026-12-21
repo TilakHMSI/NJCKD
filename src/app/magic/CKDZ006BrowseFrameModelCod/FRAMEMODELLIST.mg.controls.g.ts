@@ -7,34 +7,33 @@ import {
 } from "@magic-xpa/angular";
 export enum MgControlName {
     FRAMEMODELLIST = "FRAMEMODELLIST",
-        Edit1 = "Edit1",
-        Table2 = "Table2",
-        Column3 = "Column3",
-        V_Frame_Model_Code_v = "V_Frame_Model_Code_v",
-        Column4 = "Column4",
-        V_Model_Name_v = "V_Model_Name_v",
+        Edit2 = "Edit2",
+        Label5 = "Label5",
+        vSearch = "vSearch",
+        Edit3 = "Edit3",
+        Edit4 = "Edit4",
+        Label7 = "Label7",
         btnexit = "btnexit",
+        Sub1 = "Sub1",
 }
 export enum MgCustomProperties {}
-export var
-    MgDisplayedColumns = [
-        'Column3',
-        'Column4',
-    ];
-
 export class MgFormControlsAccessor {
     constructor(private fg: FormGroup, private magicServices: MagicServices) {}
 
-    get Edit1(): FormControl {
-        return this.fg.controls[MgControlName.Edit1] as FormControl;
+    get Edit2(): FormControl {
+        return this.fg.controls[MgControlName.Edit2] as FormControl;
     }
 
-    get V_Frame_Model_Code_v(): FormControl {
-        return this.getTableChildFormControl(MgControlName.V_Frame_Model_Code_v);
+    get vSearch(): FormControl {
+        return this.fg.controls[MgControlName.vSearch] as FormControl;
     }
 
-    get V_Model_Name_v(): FormControl {
-        return this.getTableChildFormControl(MgControlName.V_Model_Name_v);
+    get Edit3(): FormControl {
+        return this.fg.controls[MgControlName.Edit3] as FormControl;
+    }
+
+    get Edit4(): FormControl {
+        return this.fg.controls[MgControlName.Edit4] as FormControl;
     }
 
     getTableChildFormControl(name: MgControlName): FormControl {

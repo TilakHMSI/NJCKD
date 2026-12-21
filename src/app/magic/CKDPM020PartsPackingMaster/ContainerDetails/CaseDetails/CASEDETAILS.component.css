@@ -30,3 +30,13 @@
 .mat-mdc-header-cell:nth-child(4){
    justify-content: flex-end;
 } 
+.arrow-highlighted {
+  background-color: #a0f89d !important;
+  /* Change to your preferred highlight color */
+  transition: background-color 0.2s ease;
+}
+
+/* Optional: Slightly tint the input boxes inside the highlighted row */
+.arrow-highlighted input {
+  background-color: #f4fbf7 !important;
+}

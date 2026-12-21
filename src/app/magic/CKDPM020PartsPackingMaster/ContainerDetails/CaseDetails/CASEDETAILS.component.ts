@@ -67,4 +67,10 @@ export class CASEDETAILS extends BaseMatTableMagicComponent implements MagicModa
         return CASEDETAILS.isMovable;
     }
     override displayedColumns = this.mgdp;
+
+    highlightedRowId: any = null;
+
+    highlightRow(rowId: any): void {
+        this.highlightedRowId = rowId;
+    }
 }

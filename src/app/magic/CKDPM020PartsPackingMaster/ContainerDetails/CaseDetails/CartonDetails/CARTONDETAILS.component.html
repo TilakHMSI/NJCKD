@@ -160,12 +160,12 @@
                         <mat-cell *matCellDef="let row" magicMark="magicTableRowContainer">
                             <div style="display: flex; flex-direction: row" *ngIf="mg.ifRowCreated(row)">
                                 <div [formGroup]="mg.getFormGroupByRow(row.rowId)">
-                                   
+
                                     <div>
                                         <input style="width: 70%" [formControlName]="mgc.WRK_CART_CRST"
                                             [magic]="mgc.WRK_CART_CRST" [rowId]="row.rowId" mgFormat />
                                         <mgError [magic]=mgc.WRK_CART_CRST [rowId]="row.rowId"> </mgError>
-                                        
+
                                         <button class="btn-primary" style="min-width: auto; margin: auto"
                                             [magic]="mgc.WRK_CART_CRST" [rowId]="row.rowId">...</button>
                                     </div>
@@ -214,18 +214,26 @@
                                     <i class="icon-xl fas fa-eraser  text-danger" aria-hidden="true"></i>
                                 </button>
                             </div> -->
-                            <div style="display: flex; flex-direction: row" *ngIf="mg.ifRowCreated(row)">
+                            <!-- <div style="display: flex; flex-direction: row" *ngIf="mg.ifRowCreated(row)">
                                 <button *ngIf="!mg.isRowInRowEditing(row)" class="btn-tbl" [magic]="mgc.btnNext"
                                     [rowId]="row.rowId">
+                                    <i class="icon-xl fas fa-arrow-right text-primary" aria-hidden="true"></i>
+                                </button>
+                            </div> -->
+                            <div style="display: flex; flex-direction: row" *ngIf="mg.ifRowCreated(row)">
+                                <button *ngIf="!mg.isRowInRowEditing(row)" class="btn-tbl" [magic]="mgc.btnNext"
+                                    [rowId]="row.rowId" (click)="highlightRow(row.rowId)">
                                     <i class="icon-xl fas fa-arrow-right text-primary" aria-hidden="true"></i>
                                 </button>
                             </div>
                         </mat-cell>
                     </ng-container>
                     <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
-                    <mat-row *matRowDef="let row; columns: displayedColumns;" class="table_row"
-                        [ngClass]="{ 'selected': selection.isSelected(row)}" [magicRow]="row?.rowId"
-                        (click)="row? tableService.selectRow(row.rowId) : null">
+                    
+                    <mat-row *matRowDef="let row; columns: displayedColumns;" class="table_row" [ngClass]="{ 
+           'selected': selection.isSelected(row),
+           'arrow-highlighted': highlightedRowId === row?.rowId 
+         }" [magicRow]="row?.rowId" (click)="row? tableService.selectRow(row.rowId) : null">
                     </mat-row>
                 </mat-table>
                 <mat-paginator #paginator [pageSize]="10" [hidePageSize]="true"

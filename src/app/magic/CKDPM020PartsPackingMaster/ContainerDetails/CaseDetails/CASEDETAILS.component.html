@@ -131,16 +131,17 @@
                             </div> -->
                             <div style="display: flex; flex-direction: row" *ngIf="mg.ifRowCreated(row)">
                                 <button *ngIf="!mg.isRowInRowEditing(row)" class="btn-tbl" [magic]="mgc.btnNext"
-                                    [rowId]="row.rowId">
+                                    [rowId]="row.rowId" (click)="highlightRow(row.rowId)">
                                     <i class="icon-xl fas fa-arrow-right text-primary" aria-hidden="true"></i>
                                 </button>
                             </div>
                         </mat-cell>
                     </ng-container>
                     <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
-                    <mat-row *matRowDef="let row; columns: displayedColumns;" class="table_row"
-                        [ngClass]="{ 'selected': selection.isSelected(row)}" [magicRow]="row?.rowId"
-                        (click)="row? tableService.selectRow(row.rowId) : null">
+                    <mat-row *matRowDef="let row; columns: displayedColumns;" class="table_row" [ngClass]="{ 
+           'selected': selection.isSelected(row),
+           'arrow-highlighted': highlightedRowId === row?.rowId 
+         }" [magicRow]="row?.rowId" (click)="row? tableService.selectRow(row.rowId) : null">
                     </mat-row>
                 </mat-table>
                 <mat-paginator #paginator [pageSize]="10" [hidePageSize]="true"

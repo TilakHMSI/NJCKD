@@ -1,0 +1,132 @@
+{
+	"style":	null,
+	"props":	{
+		"id":	"List",
+		"window_type":	12,
+		"component_path":	"CKDZ006BrowseFrameModelCod/List/",
+		"module_name":	"",
+		"component_uniquename":	"CKDZ006BrowseFrameModelCod_List_List"
+	},
+	"coordinates":	{
+		"x":	0,
+		"y":	0,
+		"width":	233,
+		"height":	346
+	},
+	"hint":	null,
+	"controlType":	null,
+	"children":	[
+		{
+			"style":	null,
+			"props":	{
+				"id":	"btnexit",
+				"format":	"Back",
+				"common_line_id":	"line12"
+			},
+			"coordinates":	{
+				"x":	81,
+				"y":	12,
+				"width":	41,
+				"height":	22
+			},
+			"hint":	null,
+			"controlType":	"B",
+			"children":	null
+		},
+		{
+			"style":	{
+				"line_divider":	true
+			},
+			"props":	{
+				"id":	"Table5",
+				"table_row_height":	20,
+				"table_title_height":	20,
+				"common_line_id":	"line44"
+			},
+			"coordinates":	{
+				"x":	0,
+				"y":	44,
+				"width":	221,
+				"height":	280
+			},
+			"hint":	null,
+			"controlType":	"A",
+			"children":	[
+				{
+					"style":	null,
+					"props":	{
+						"id":	"Column6",
+						"column_title":	"Frame Model Code",
+						"is_table_child":	true,
+						"web_style":	2
+					},
+					"coordinates":	{
+						"width":	110
+					},
+					"hint":	null,
+					"controlType":	"K",
+					"children":	[
+						{
+							"style":	null,
+							"props":	{
+								"id":	"MTOCD",
+								"mgformat":	"mgFormat",
+								"format":	"XXXXXXXXXXX",
+								"attribute":	"A",
+								"is_table_child":	true,
+								"web_style":	2,
+								"common_line_id":	"line67"
+							},
+							"coordinates":	{
+								"x":	2,
+								"y":	67,
+								"width":	104,
+								"height":	17
+							},
+							"hint":	null,
+							"controlType":	"T",
+							"children":	null
+						}
+					]
+				},
+				{
+					"style":	null,
+					"props":	{
+						"id":	"Column7",
+						"column_title":	"Model Name",
+						"is_table_child":	true,
+						"web_style":	2
+					},
+					"coordinates":	{
+						"width":	94
+					},
+					"hint":	null,
+					"controlType":	"K",
+					"children":	[
+						{
+							"style":	null,
+							"props":	{
+								"id":	"ModelName",
+								"mgformat":	"mgFormat",
+								"format":	"XXXXXXXXXXXXXXXXXX",
+								"attribute":	"A",
+								"is_table_child":	true,
+								"web_style":	2,
+								"common_line_id":	"line67"
+							},
+							"coordinates":	{
+								"x":	112,
+								"y":	67,
+								"width":	95,
+								"height":	17
+							},
+							"hint":	null,
+							"controlType":	"T",
+							"children":	null
+						}
+					]
+				}
+			]
+		}
+	]
+}

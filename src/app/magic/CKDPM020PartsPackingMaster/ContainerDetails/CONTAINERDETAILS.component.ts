@@ -67,4 +67,10 @@ export class CONTAINERDETAILS extends BaseMatTableMagicComponent implements Magi
         return CONTAINERDETAILS.isMovable;
     }
     override displayedColumns = this.mgdp;
+
+    highlightedRowId: any = null;
+
+    highlightRow(rowId: any): void {
+        this.highlightedRowId = rowId;
+    }
 }

@@ -68,5 +68,10 @@ export class CARTONDETAILS extends BaseMatTableMagicComponent implements MagicMo
     }
     override displayedColumns = this.mgdp;
 
-    
+    highlightedRowId: any = null;
+
+    highlightRow(rowId: any): void {
+        this.highlightedRowId = rowId;
+    }
+
 }
